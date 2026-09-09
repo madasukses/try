@@ -62,7 +62,7 @@ export default function PilihPaket() {
         <title>Try Out dan Latihan SKD</title>
       </Head>
       <main className="min-h-screen bg-slate-50 dark:bg-navy-900 px-4 sm:px-6 py-8">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="flex items-center justify-between mb-3">
             <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Try Out dan Latihan SKD' }]} />
             <ThemeToggle />
@@ -80,7 +80,7 @@ export default function PilihPaket() {
           {!identitasTersimpan && (
             <form
               onSubmit={simpanIdentitas}
-              className="bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm p-5 sm:p-6 mb-6"
+              className="bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm p-5 sm:p-6 mb-6 max-w-xl mx-auto"
             >
               <h2 className="font-semibold text-navy-800 dark:text-slate-200 mb-1">Data Peserta</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Isi identitas sekali saja sebelum memilih paket.</p>
@@ -141,25 +141,25 @@ export default function PilihPaket() {
             <p className="text-sm text-slate-400">Belum ada soal di Sheet.</p>
           )}
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {daftarPaket?.map(({ kode, jumlah }) => (
               <button
                 key={kode}
                 onClick={() => pilihPaket(kode)}
-                className="w-full text-left bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm hover:border-brand-400 hover:shadow-md transition-all p-5 sm:p-6"
+                className="text-left bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm hover:border-brand-400 hover:shadow-md transition-all p-5 flex flex-col"
               >
-                <h3 className="text-lg sm:text-xl font-bold text-navy-900 dark:text-slate-100 mb-1">{formatJudulPaket(kode)}</h3>
+                <h3 className="text-lg font-bold text-navy-900 dark:text-slate-100 mb-1">{formatJudulPaket(kode)}</h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
                   Simulasi ujian Computer Assisted Test — TWK, TIU, dan TKP.
                 </p>
-                <div className="grid grid-cols-2 gap-3 max-w-sm">
-                  <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-4 py-3">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">JUMLAH SOAL</p>
-                    <p className="text-xl font-bold text-navy-900 dark:text-slate-100">{jumlah} soal</p>
+                <div className="grid grid-cols-2 gap-2 mt-auto">
+                  <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-3 py-2.5">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">JUMLAH SOAL</p>
+                    <p className="text-lg font-bold text-navy-900 dark:text-slate-100">{jumlah} soal</p>
                   </div>
-                  <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-4 py-3">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">DURASI</p>
-                    <p className="text-xl font-bold text-navy-900 dark:text-slate-100">30 menit</p>
+                  <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-3 py-2.5">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">DURASI</p>
+                    <p className="text-lg font-bold text-navy-900 dark:text-slate-100">30 menit</p>
                   </div>
                 </div>
               </button>
