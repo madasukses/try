@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Breadcrumb from '../components/Breadcrumb';
 import ThemeToggle from '../components/ThemeToggle';
 import { getSoal, catatPeserta } from '../lib/sheety';
-import { formatJudulPaket, groupSoalByPaket } from '../lib/paketConfig';
+import { formatJudulPaket, groupSoalByPaket, DURASI_MENIT } from '../lib/paketConfig';
 
 export default function PilihPaket() {
   const router = useRouter();
@@ -159,7 +159,7 @@ export default function PilihPaket() {
                   </div>
                   <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-3 py-2.5">
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">DURASI</p>
-                    <p className="text-lg font-bold text-navy-900 dark:text-slate-100">30 menit</p>
+                    <p className="text-lg font-bold text-navy-900 dark:text-slate-100">{DURASI_MENIT} menit</p>
                   </div>
                 </div>
               </button>
