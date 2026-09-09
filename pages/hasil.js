@@ -84,7 +84,7 @@ export default function Hasil() {
                 onClick={() => router.push('/pembahasan')}
                 className="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-lg text-sm"
               >
-                Lihat Pembahasan
+                Lihat Kunci Jawaban
               </button>
               <button
                 onClick={() => {

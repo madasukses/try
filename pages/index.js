@@ -80,7 +80,7 @@ export default function PilihPaket() {
           {!identitasTersimpan && (
             <form
               onSubmit={simpanIdentitas}
-              className="bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm p-5 sm:p-6 mb-6 max-w-xl mx-auto"
+              className="bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm p-5 sm:p-6 mb-6"
             >
               <h2 className="font-semibold text-navy-800 dark:text-slate-200 mb-1">Data Peserta</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Isi identitas sekali saja sebelum memilih paket.</p>

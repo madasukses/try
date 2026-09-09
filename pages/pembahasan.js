@@ -34,7 +34,7 @@ export default function Pembahasan() {
   return (
     <>
       <Head>
-        <title>Pembahasan Jawaban</title>
+        <title>Kunci Jawaban</title>
       </Head>
       <main className="min-h-screen bg-slate-50 dark:bg-navy-900 px-4 sm:px-6 py-8">
         <div className="max-w-2xl mx-auto">
@@ -43,12 +43,12 @@ export default function Pembahasan() {
               items={[
                 { label: 'Home', href: '/' },
                 { label: 'Hasil', href: '/hasil' },
-                { label: 'Pembahasan' },
+                { label: 'Kunci Jawaban' },
               ]}
             />
             <ThemeToggle />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-slate-100 mb-1">Pembahasan Jawaban</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-slate-100 mb-1">Kunci Jawaban</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
             Skor kamu: <span className="font-semibold text-navy-800 dark:text-slate-200">{hasil?.skor}</span> — {hasil?.benar} benar,{' '}
             {hasil?.salah} salah, {hasil?.kosong} kosong dari {hasil?.total} soal.
