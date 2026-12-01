@@ -44,7 +44,7 @@ export default function PilihPaket() {
     const peserta = { nama: nama.trim(), noWa: noWa.trim(), waktuMulai: new Date().toISOString() };
     sessionStorage.setItem('tryout_peserta', JSON.stringify(peserta));
     setIdentitasTersimpan(true);
-    catatPeserta(peserta); // dikirim ke Sheet di belakang layar, tidak menghalangi peserta lanjut
+    catatPeserta(peserta);
   }
 
   function pilihPaket(kode) {
@@ -61,120 +61,157 @@ export default function PilihPaket() {
       <Head>
         <title>Try Out dan Latihan SKD</title>
       </Head>
-      <main className="min-h-screen bg-slate-50 dark:bg-navy-900 px-4 sm:px-6 py-8">
+      
+      {/* Background dibuat sangat bersih, abu-abu sangat muda */}
+      <main className="min-h-screen bg-[#fafafa] dark:bg-navy-950 px-4 sm:px-6 py-8 font-sans">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center justify-between mb-3">
-            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Try Out dan Latihan SKD' }]} />
+          
+          {/* Header: Breadcrumb & Theme Toggle */}
+          <div className="flex items-center justify-between mb-8">
+            <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Try Out' }]} />
             <ThemeToggle />
           </div>
 
-          {/* Banner — ganti file public/banner.png dengan gambar sendiri, ukuran disarankan 1200x300px */}
+          {/* Banner dengan sudut membulat sempurna */}
           <img
             src="/banner.png"
             alt="Banner"
-            className="w-full rounded-xl mb-6 object-cover"
+            className="w-full rounded-3xl mb-8 object-cover shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10"
           />
 
-          <h1 className="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-slate-100 mb-6">Try Out dan Latihan SKD</h1>
+          {/* Hero Section */}
+          <div className="mb-10 text-center sm:text-left">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+              Try Out & Latihan <span className="text-brand-600 dark:text-brand-400">SKD</span>
+            </h1>
+            <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+              Persiapkan dirimu menghadapi seleksi dengan simulasi Computer Assisted Test (CAT) yang realistis.
+            </p>
+          </div>
 
+          {/* Form Identitas - Gaya Minimalis */}
           {!identitasTersimpan && (
-            <form
-              onSubmit={simpanIdentitas}
-              className="bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm p-5 sm:p-6 mb-6"
-            >
-              <h2 className="font-semibold text-navy-800 dark:text-slate-200 mb-1">Data Peserta</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Isi identitas sekali saja sebelum memilih paket.</p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-navy-700 dark:text-slate-300 mb-1">Nama Lengkap</label>
-                  <input
-                    type="text"
-                    value={nama}
-                    onChange={(e) => setNama(e.target.value)}
-                    placeholder="Sesuai identitas"
-                    className="w-full border border-slate-300 dark:border-navy-600 dark:bg-navy-900 dark:text-slate-100 rounded-lg px-3 py-2 text-sm focus:border-brand-500"
-                  />
+            <div className="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/60 dark:border-navy-800 shadow-sm p-6 sm:p-8 mb-10 max-w-2xl transition-all">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Data Peserta</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Isi identitas sekali saja sebelum memilih paket.</p>
+              
+              <form onSubmit={simpanIdentitas} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">Nama Lengkap</label>
+                    <input
+                      type="text"
+                      value={nama}
+                      onChange={(e) => setNama(e.target.value)}
+                      placeholder="Sesuai identitas"
+                      className="w-full bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">Nomor WhatsApp</label>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      value={noWa}
+                      onChange={(e) => setNoWa(e.target.value.replace(/\D/g, ''))}
+                      placeholder="Contoh: 081234567890"
+                      className="w-full bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-navy-700 dark:text-slate-300 mb-1">Nomor WhatsApp</label>
-                  <input
-                    type="tel"
-                    inputMode="numeric"
-                    value={noWa}
-                    onChange={(e) => setNoWa(e.target.value.replace(/\D/g, ''))}
-                    placeholder="Contoh: 081234567890"
-                    className="w-full border border-slate-300 dark:border-navy-600 dark:bg-navy-900 dark:text-slate-100 rounded-lg px-3 py-2 text-sm focus:border-brand-500"
-                  />
-                </div>
-              </div>
-              {error && <p className="text-alarm-500 text-sm mt-3">{error}</p>}
-              <button
-                type="submit"
-                className="mt-4 bg-navy-800 hover:bg-navy-900 dark:bg-brand-600 dark:hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg"
-              >
-                Simpan & Lanjutkan
-              </button>
-            </form>
+                
+                {error && <p className="text-red-500 text-sm font-medium">{error}</p>}
+                
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto mt-2 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-sm font-semibold px-6 py-3 rounded-xl transition-all shadow-sm"
+                >
+                  Simpan & Lanjutkan
+                </button>
+              </form>
+            </div>
           )}
 
+          {/* Kartu Identitas Tersimpan */}
           {identitasTersimpan && (
-            <div className="bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm px-5 py-3 mb-6 flex items-center justify-between">
-              <p className="text-sm text-navy-700 dark:text-slate-300">
-                Peserta: <span className="font-semibold">{nama}</span>
-              </p>
+            <div className="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/60 dark:border-navy-800 shadow-sm px-5 py-4 mb-10 flex items-center justify-between max-w-2xl">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Peserta Terdaftar</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">{nama}</p>
+                </div>
+              </div>
               <button
                 onClick={() => setIdentitasTersimpan(false)}
-                className="text-sm text-brand-600 dark:text-brand-400 font-medium hover:underline"
+                className="text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition-colors"
               >
                 Ganti
               </button>
             </div>
           )}
 
-          <h2 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3 tracking-wide">PAKET TERSEDIA</h2>
+          {/* Label Section */}
+          <div className="flex items-center justify-between mb-4 mt-8">
+            <h2 className="text-sm font-bold text-slate-400 dark:text-slate-500 tracking-widest uppercase">Paket Tersedia</h2>
+          </div>
 
+          {/* Loading / Empty State */}
           {daftarPaket === null && (
-            <p className="text-sm text-slate-400">Memuat daftar paket…</p>
+            <div className="flex items-center gap-3 text-sm text-slate-500">
+              <div className="w-4 h-4 border-2 border-slate-300 border-t-brand-500 rounded-full animate-spin"></div>
+              Memuat daftar paket...
+            </div>
           )}
 
           {daftarPaket !== null && daftarPaket.length === 0 && (
-            <p className="text-sm text-slate-400">Belum ada soal di Sheet.</p>
+            <div className="text-center py-12 bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/60 border-dashed">
+              <p className="text-sm text-slate-400">Belum ada soal di Sheet. Hubungi admin.</p>
+            </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Grid Paket */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {daftarPaket?.map(({ kode, jumlah }) => (
               <button
                 key={kode}
                 onClick={() => pilihPaket(kode)}
-                className="text-left bg-white dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700 shadow-sm hover:border-brand-400 hover:shadow-md transition-all p-5 flex flex-col"
+                className="group text-left bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/60 dark:border-navy-800 shadow-sm hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 transition-all duration-300 p-6 flex flex-col relative overflow-hidden"
               >
-                <h3 className="text-lg font-bold text-navy-900 dark:text-slate-100 mb-1">{formatJudulPaket(kode)}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+                {/* Hiasan Gradient di Hover */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-400 to-brand-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  {formatJudulPaket(kode)}
+                </h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 flex-grow">
                   Simulasi ujian Computer Assisted Test — TWK, TIU, dan TKP.
                 </p>
-                <div className="grid grid-cols-2 gap-2 mt-auto">
-                  <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-3 py-2.5">
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">JUMLAH SOAL</p>
-                    <p className="text-lg font-bold text-navy-900 dark:text-slate-100">{jumlah} soal</p>
+                
+                <div className="grid grid-cols-2 gap-3 mt-auto w-full">
+                  <div className="bg-slate-50 dark:bg-navy-950/50 rounded-xl px-4 py-3 border border-slate-100 dark:border-navy-800/50">
+                    <p className="text-[10px] font-semibold text-slate-400 tracking-wider mb-1">JUMLAH SOAL</p>
+                    <p className="text-base font-bold text-slate-800 dark:text-slate-200">{jumlah} <span className="text-xs font-normal text-slate-500">soal</span></p>
                   </div>
-                  <div className="bg-slate-50 dark:bg-navy-700 border border-slate-200 dark:border-navy-600 rounded-lg px-3 py-2.5">
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">DURASI</p>
-                    <p className="text-lg font-bold text-navy-900 dark:text-slate-100">{DURASI_MENIT} menit</p>
+                  <div className="bg-slate-50 dark:bg-navy-950/50 rounded-xl px-4 py-3 border border-slate-100 dark:border-navy-800/50">
+                    <p className="text-[10px] font-semibold text-slate-400 tracking-wider mb-1">DURASI</p>
+                    <p className="text-base font-bold text-slate-800 dark:text-slate-200">{DURASI_MENIT} <span className="text-xs font-normal text-slate-500">mnt</span></p>
                   </div>
                 </div>
               </button>
             ))}
           </div>
 
-          {error && (
-            <p className="text-alarm-500 text-sm mt-4">{error}</p>
-          )}
-
-          <div className="text-center mt-10">
-            <Link href="/admin" className="text-xs text-slate-400 dark:text-slate-500 hover:text-slate-500 dark:hover:text-slate-400">
-              Admin
+          {/* Footer Admin */}
+          <div className="text-center mt-16 pb-8">
+            <Link href="/admin" className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors bg-slate-100 dark:bg-navy-900 px-4 py-2 rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Area Admin
             </Link>
           </div>
+          
         </div>
       </main>
     </>
