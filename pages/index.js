@@ -74,7 +74,7 @@ export default function PilihPaket() {
 
           {/* Banner dengan sudut membulat sempurna */}
           <img
-            src="https://ibb.co.com/nsYSsnR1"
+            src="https://i.ibb.co.com/0j63jFQ9/03ef16b3-f49c-435f-a93c-d3ab10247031.webp"
             alt="Banner"
             className="w-full rounded-3xl mb-8 object-cover shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10"
           />
